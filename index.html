@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Oak Summit Apartment Reservations</title>
+    <style>
+        /* --- General Page Reset & Typography --- */
+        body {
+            font-family: 'Avenir', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #fcfcfc; /* A very light grey/white */
+            color: #333;
+        }
+
+        /* Arcadia Red Header Bar */
+        header {
+            background-color: #aa0000; /* Arcadia Scarlet */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #54585a; /* Arcadia Graphite Accent */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        header span {
+            font-weight: bold;
+        }
+
+        /* Main Container for professional centering */
+        .main-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Styling the Form Elements --- */
+        form {
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        /* Fieldset and Legend (Requirement 7) */
+        fieldset {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 3px;
+        }
+
+        legend {
+            color: #54585a; /* Graphite */
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            padding: 0 10px;
+        }
+
+        /* Input grouping and Labels */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aa0000; /* Scarlet labels */
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* All Standard Inputs (Name, Email, Address, Phone, Date, Drop-down) */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box; /* Important for width calc */
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #aa0000;
+            box-shadow: 0 0 5px rgba(170, 0, 0, 0.2);
+        }
+
+        /* Row Layout (Requirement 1) */
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .col-half {
+            flex: 1;
+        }
+
+        /* Inline alignment for radio/checkbox groups */
+        .inline-group {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        /* Positioning labels next to their inputs */
+        .label-inline {
+            display: inline;
+            margin: 0;
+            font-weight: normal;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Text Area (Requirement 6) */
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        /* --- Submit and Reset Buttons --- */
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        input[type="submit"] {
+            background-color: #aa0000; /* Arcadia Scarlet */
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #7f0000; /* Darker red on hover */
+        }
+
+        input[type="reset"] {
+            background-color: #54585a; /* Arcadia Graphite */
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #3f4244;
+        }
+
+        /* Arcadia University Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #777;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><span>Arcadia University</span> | Oak Summit Apartment Reservations</h1>
+    </header>
+
+    <div class="main-container">
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend>Guest Information</legend>
+
+                <div class="form-group">
+                    <label for="full_name">Full Name:</label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email_address">Email Address:</label>
+                    <input type="email" id="email_address" name="email_address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="home_address">Street Address:</label>
+                    <input type="text" id="home_address" name="home_address" placeholder="123 Glenside Ave, Glenside PA 19038">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone_number">Phone Number:</label>
+                    <input type="tel" id="phone_number" name="phone_number" placeholder="(215) 555-0199">
+                </div>
+
+                <div class="form-group">
+                    <label for="nationality">Nationality:</label>
+                    <select id="nationality" name="nationality">
+                        <option value="">-- Please Select --</option>
+                        <option value="us">United States</option>
+                        <option value="ca">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="cn">China</option>
+                        <option value="kr">South Korea</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Stay Details</legend>
+
+                <div class="form-row">
+                    <div class="form-group col-half">
+                        <label for="checkin_date">Check-in Date:</label>
+                        <input type="date" id="checkin_date" name="checkin_date" required>
+                    </div>
+                    <div class="form-group col-half">
+                        <label for="checkin_time">Time:</label>
+                        <input type="time" id="checkin_time" name="checkin_time" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-half">
+                        <label for="checkout_date">Check-out Date:</label>
+                        <input type="date" id="checkout_date" name="checkout_date" required>
+                    </div>
+                    <div class="form-group col-half">
+                        <label for="checkout_time">Time:</label>
+                        <input type="time" id="checkout_time" name="checkout_time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Smoking Preference:</label>
+                    <div class="inline-group">
+                        <span>
+                            <input type="radio" id="nonsmoking" name="smoking" value="nonsmoking" checked>
+                            <label for="nonsmoking" class="label-inline">Nonsmoking</label>
+                        </span>
+                        <span>
+                            <input type="radio" id="smoking" name="smoking" value="smoking">
+                            <label for="smoking" class="label-inline">Smoking</label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Include Amenities:</label>
+                    <div class="inline-group">
+                        <span>
+                            <input type="checkbox" id="breakfast" name="amenities" value="breakfast">
+                            <label for="breakfast" class="label-inline">Breakfast</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" id="parking" name="amenities" value="parking" checked>
+                            <label for="parking" class="label-inline">Parking</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" id="wifi" name="amenities" value="wifi" checked>
+                            <label for="wifi" class="label-inline">Wi-Fi</label>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Comments / Specific Needs:</label>
+                    <textarea id="comments" name="comments" placeholder="E.g. Ground floor preferred, dietary restrictions, etc."></textarea>
+                </div>
+            </fieldset>
+
+            <div class="button-group">
+                <input type="reset" value="Reset Form">
+                <input type="submit" value="Confirm Reservation">
+            </div>
+
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2024 Arcadia University Housing | All Rights Reserved.
+    </footer>
+
+</body>
+</html>
